@@ -1,91 +1,37 @@
 import React, { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import {
-  SiReact, SiHtml5, SiPython,
-  SiJavascript, SiNodedotjs, SiGit
-} from 'react-icons/si'
-import { TbBrain } from 'react-icons/tb'
+import { SiReact, SiHtml5, SiPython, SiJavascript } from 'react-icons/si'
+import { TbBrain, TbSparkles } from 'react-icons/tb'
 import { MdVideoLibrary, MdCode } from 'react-icons/md'
-import { FiCpu } from 'react-icons/fi'
+import { FiTerminal, FiShield, FiDatabase } from 'react-icons/fi'
 import SectionWrapper from '../../layouts/SectionWrapper'
 import { staggerContainer, scaleVariant } from '../../animations/variants'
 
 const skills = [
-  {
-    id: 'react',
-    label: 'REACT',
-    sublabel: 'Frontend Framework',
-    icon: SiReact,
-    color: '#00d4ff',
-    level: 92,
-    tag: 'CORE',
-  },
-  {
-    id: 'html',
-    label: 'HTML5',
-    sublabel: 'Structure Layer',
-    icon: SiHtml5,
-    color: '#ff6b35',
-    level: 97,
-    tag: 'MASTERED',
-  },
-  {
-    id: 'css',
-    label: 'CSS3',
-    sublabel: 'Style Engine',
-    icon: MdCode,
-    color: '#0066cc',
-    level: 94,
-    tag: 'MASTERED',
-  },
+  { id: 'react', label: 'REACT', sublabel: 'Frontend Framework', icon: SiReact, color: '#00d4ff', tag: 'CORE' },
+  { id: 'js', label: 'JAVASCRIPT', sublabel: 'Runtime Engine', icon: SiJavascript, color: '#ffcc00', tag: 'CORE' },
+  { id: 'html', label: 'HTML5', sublabel: 'Structure Layer', icon: SiHtml5, color: '#ff6b35', tag: 'MASTERED' },
+  { id: 'css', label: 'CSS3', sublabel: 'Style Engine', icon: MdCode, color: '#0066cc', tag: 'MASTERED' },
+  { id: 'ai', label: 'AI / ML', sublabel: 'Intelligence Layer', icon: TbBrain, color: '#ff2233', tag: 'CORE' },
+  { id: 'genai', label: 'GENERATIVE AI', sublabel: 'LLMs & AI Apps', icon: TbSparkles, color: '#00d4ff', tag: 'CERTIFIED' },
+  { id: 'prompt', label: 'PROMPT ENG', sublabel: 'AI Prompting & Flows', icon: FiTerminal, color: '#ffaa00', tag: 'CERTIFIED' },
+  { id: 'python', label: 'PYTHON', sublabel: 'AI & Scripting', icon: SiPython, color: '#4b8bbe', tag: 'ADVANCED' },
+  { id: 'responsible-ai', label: 'RESPONSIBLE AI', sublabel: 'Ethics & AI Literacy', icon: FiShield, color: '#ff2233', tag: 'CERTIFIED' },
+  { id: 'data-warehouse', label: 'DATA WAREHOUSE', sublabel: 'Analytics & Storage', icon: FiDatabase, color: '#00d4ff', tag: 'CERTIFIED' },
   {
     id: 'c',
     label: 'C / C++',
     sublabel: 'Systems Level',
-    icon: () => <span style={{ fontFamily: 'Bebas Neue', fontSize: '1.5rem', color: '#888' }}>C</span>,
+    icon: ({ style }) => (
+      <span style={{ fontFamily: 'Bebas Neue', fontSize: '1.8rem', lineHeight: 1, ...style }}>C</span>
+    ),
     color: '#888888',
-    level: 80,
     tag: 'PROFICIENT',
   },
-  {
-    id: 'ai',
-    label: 'AI / ML',
-    sublabel: 'Intelligence Layer',
-    icon: TbBrain,
-    color: '#ff2233',
-    level: 85,
-    tag: 'ADVANCED',
-  },
-  {
-    id: 'video',
-    label: 'VIDEO EDIT',
-    sublabel: 'Motion & Media',
-    icon: MdVideoLibrary,
-    color: '#ffaa00',
-    level: 88,
-    tag: 'ADVANCED',
-  },
-  {
-    id: 'js',
-    label: 'JAVASCRIPT',
-    sublabel: 'Runtime Engine',
-    icon: SiJavascript,
-    color: '#ffcc00',
-    level: 91,
-    tag: 'CORE',
-  },
-  {
-    id: 'python',
-    label: 'PYTHON',
-    sublabel: 'AI & Scripting',
-    icon: SiPython,
-    color: '#4b8bbe',
-    level: 86,
-    tag: 'ADVANCED',
-  },
+  { id: 'video', label: 'VIDEO EDIT', sublabel: 'Motion & Media', icon: MdVideoLibrary, color: '#ffaa00', tag: 'ADVANCED' },
 ]
 
-const SkillCard = ({ skill, index }) => {
+const SkillCard = ({ skill }) => {
   const [hovered, setHovered] = useState(false)
   const Icon = skill.icon
 
@@ -94,16 +40,12 @@ const SkillCard = ({ skill, index }) => {
       variants={scaleVariant}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative group cursor-pointer overflow-hidden"
+      className="relative group cursor-pointer overflow-hidden transition-colors duration-200"
       style={{
-        background: hovered
-          ? `linear-gradient(135deg, ${skill.color}11, ${skill.color}22)`
-          : 'rgba(17,17,17,0.8)',
+        background: hovered ? `${skill.color}14` : 'rgba(17,17,17,0.85)',
         border: `1px solid ${hovered ? skill.color : 'rgba(255,255,255,0.06)'}`,
         borderLeft: `3px solid ${hovered ? skill.color : 'rgba(255,255,255,0.1)'}`,
         padding: '24px',
-        transition: 'all 0.3s ease',
-        boxShadow: hovered ? `0 0 30px ${skill.color}22, 0 0 60px ${skill.color}11` : 'none',
       }}
     >
       {/* Tag */}
@@ -118,14 +60,13 @@ const SkillCard = ({ skill, index }) => {
         {skill.tag}
       </div>
 
-      {/* Icon */}
-      <div className="mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-1">
+      {/* Icon — GPU transform only, no software drop-shadow filter */}
+      <div className="mb-4 transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-0.5">
         <Icon
           size={36}
           style={{
-            color: hovered ? skill.color : '#444',
-            filter: hovered ? `drop-shadow(0 0 8px ${skill.color})` : 'none',
-            transition: 'all 0.3s ease',
+            color: hovered ? skill.color : '#555',
+            transition: 'color 0.2s ease',
           }}
         />
       </div>
@@ -138,40 +79,16 @@ const SkillCard = ({ skill, index }) => {
         {skill.sublabel}
       </div>
 
-      {/* Level bar */}
+      {/* Uniform accent rule — no numeric percentage */}
       <div className="h-px bg-arena-gray relative overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={hovered ? { width: `${skill.level}%` } : { width: `${skill.level * 0.5}%` }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        <div
+          className="h-full origin-left transition-transform duration-500"
           style={{
-            height: '100%',
             background: `linear-gradient(90deg, ${skill.color}66, ${skill.color})`,
-            boxShadow: `0 0 6px ${skill.color}`,
+            transform: hovered ? 'scaleX(1)' : 'scaleX(0.3)',
           }}
         />
       </div>
-
-      {/* Level value */}
-      <div className="flex justify-between mt-2">
-        <span className="font-mono text-[9px] text-arena-gray-light">PROFICIENCY</span>
-        <span className="font-mono text-[9px]" style={{ color: skill.color }}>
-          {skill.level}%
-        </span>
-      </div>
-
-      {/* Energy pulse on hover */}
-      {hovered && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 0.4, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: `radial-gradient(circle at center, ${skill.color}22 0%, transparent 70%)`
-          }}
-        />
-      )}
     </motion.div>
   )
 }
@@ -185,34 +102,32 @@ const Skills = () => {
       <div ref={ref}>
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <h2 className="font-display text-6xl md:text-8xl text-arena-white leading-none mb-4"
+          <h2
+            className="font-display text-6xl md:text-8xl text-arena-white leading-none mb-4"
             style={{ letterSpacing: '0.05em' }}
           >
             PERFORMANCE<br />
-            <span style={{
-              color: 'transparent',
-              WebkitTextStroke: '1px #00d4ff',
-            }}>MODULES</span>
+            <span style={{ color: 'transparent', WebkitTextStroke: '1px #00d4ff' }}>MODULES</span>
           </h2>
           <p className="font-mono text-sm text-arena-gray-light max-w-lg leading-relaxed">
-            Each skill is a weapon, sharpened through relentless iteration. These are the tools of the arena.
+            Each skill is a weapon, sharpened through coursework, hands-on building, and verified certifications.
           </p>
         </motion.div>
 
-        {/* Grid */}
+        {/* Grid (balanced 3x4 desktop, 2x6 mobile) */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          animate={isInView ? 'visible' : 'hidden'}
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
         >
-          {skills.map((skill, i) => (
-            <SkillCard key={skill.id} skill={skill} index={i} />
+          {skills.map((skill) => (
+            <SkillCard key={skill.id} skill={skill} />
           ))}
         </motion.div>
       </div>

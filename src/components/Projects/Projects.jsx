@@ -1,11 +1,7 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ProjectCard from './ProjectCard'
 import SectionWrapper from '../../layouts/SectionWrapper'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const projects = [
   {
@@ -46,8 +42,6 @@ const projects = [
 ]
 
 const Projects = () => {
-  const scrollRef = useRef()
-  const containerRef = useRef()
   const ref = useRef()
   const isInView = useInView(ref, { once: true })
 
@@ -56,13 +50,14 @@ const Projects = () => {
       <div ref={ref}>
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
           className="mb-12 flex items-end justify-between"
         >
           <div>
-            <h2 className="font-display text-6xl md:text-8xl text-arena-white leading-none"
+            <h2
+              className="font-display text-6xl md:text-8xl text-arena-white leading-none"
               style={{ letterSpacing: '0.05em' }}
             >
               PROJECTS
@@ -88,12 +83,14 @@ const Projects = () => {
         </motion.div>
 
         {/* Horizontal scroll container */}
-        <div className="relative overflow-x-auto no-scrollbar" ref={containerRef}>
+        <div
+          className="relative overflow-x-auto no-scrollbar"
+          style={{ WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            ref={scrollRef}
+            transition={{ duration: 0.5, delay: 0.2 }}
             className="flex gap-6 pb-8"
             style={{ width: 'max-content' }}
           >
@@ -104,7 +101,7 @@ const Projects = () => {
 
           {/* Gradient fade right */}
           <div
-            className="absolute top-0 right-0 bottom-8 w-24 pointer-events-none"
+            className="hidden sm:block absolute top-0 right-0 bottom-8 w-20 pointer-events-none"
             style={{ background: 'linear-gradient(90deg, transparent, #111)' }}
           />
         </div>
@@ -113,15 +110,15 @@ const Projects = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex items-center gap-12 mt-8 pt-8"
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="flex flex-wrap items-center gap-8 md:gap-12 mt-8 pt-8"
           style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
         >
           {[
             { val: '20+', label: 'TOTAL PROJECTS' },
             { val: '100%', label: 'SHIPPED ON TIME' },
             { val: '0', label: 'ABANDONED BUILDS' },
-          ].map(s => (
+          ].map((s) => (
             <div key={s.label}>
               <div className="font-display text-3xl text-arena-blue">{s.val}</div>
               <div className="font-mono text-[10px] text-arena-gray-light tracking-widest">{s.label}</div>

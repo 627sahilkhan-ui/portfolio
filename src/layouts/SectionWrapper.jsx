@@ -1,7 +1,5 @@
-import React from 'react'
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
-import { useRef } from 'react'
+import React, { useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
 
 const SectionWrapper = ({
   id,
@@ -9,7 +7,7 @@ const SectionWrapper = ({
   className = '',
   label = '',
   number = '',
-  dark = false
+  dark = false,
 }) => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' })
@@ -18,7 +16,7 @@ const SectionWrapper = ({
     <section
       id={id}
       ref={ref}
-      className={`relative py-24 overflow-hidden ${dark ? 'bg-arena-surface' : 'bg-arena-black'} ${className}`}
+      className={`relative py-24 overflow-hidden cv-section ${dark ? 'bg-arena-surface' : 'bg-arena-black'} ${className}`}
     >
       {/* Background grid (subtle) */}
       <div className="absolute inset-0 grid-lines opacity-10" />
@@ -26,9 +24,9 @@ const SectionWrapper = ({
       {/* Section label */}
       {label && (
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: -24 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="absolute top-8 left-6 md:left-12 flex items-center gap-3"
         >
           {number && (

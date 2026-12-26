@@ -8,14 +8,13 @@ const ProjectCard = ({ project, index }) => {
     <motion.div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative flex-shrink-0 w-80 md:w-96 overflow-hidden group cursor-pointer"
+      className="relative flex-shrink-0 w-72 sm:w-80 md:w-96 overflow-hidden group cursor-pointer transition-colors duration-200"
       style={{
         background: '#0a0a0a',
         border: `1px solid ${hovered ? project.accent : 'rgba(255,255,255,0.06)'}`,
-        transition: 'border-color 0.3s ease',
       }}
-      whileHover={{ y: -8 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
     >
       {/* Image / visual area */}
       <div
@@ -24,7 +23,6 @@ const ProjectCard = ({ project, index }) => {
           background: `linear-gradient(135deg, ${project.accent}22 0%, #111 100%)`,
         }}
       >
-        {/* Diagonal pattern */}
         <div
           className="absolute inset-0"
           style={{
@@ -38,7 +36,6 @@ const ProjectCard = ({ project, index }) => {
           }}
         />
 
-        {/* Project number */}
         <div
           className="absolute top-4 left-4 font-display text-7xl opacity-10"
           style={{ color: project.accent }}
@@ -46,7 +43,6 @@ const ProjectCard = ({ project, index }) => {
           {String(index + 1).padStart(2, '0')}
         </div>
 
-        {/* Type tag */}
         <div
           className="absolute top-4 right-4 font-mono text-[10px] tracking-widest px-2 py-1"
           style={{
@@ -58,11 +54,12 @@ const ProjectCard = ({ project, index }) => {
           {project.type}
         </div>
 
-        {/* Hover overlay */}
-        <motion.div
-          animate={{ opacity: hovered ? 1 : 0 }}
-          className="absolute inset-0 flex items-center justify-center"
-          style={{ background: `${project.accent}11` }}
+        <div
+          className="absolute inset-0 flex items-center justify-center transition-opacity duration-200"
+          style={{
+            background: `${project.accent}11`,
+            opacity: hovered ? 1 : 0,
+          }}
         >
           <div
             className="font-mono text-xs tracking-widest px-6 py-3"
@@ -73,14 +70,13 @@ const ProjectCard = ({ project, index }) => {
           >
             VIEW PROJECT →
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Info */}
       <div className="p-6">
-        {/* Title */}
         <h3
-          className="font-display text-2xl text-arena-white mb-2 group-hover:text-arena-blue transition-colors duration-300"
+          className="font-display text-2xl text-arena-white mb-2 group-hover:text-arena-blue transition-colors duration-200"
           style={{ letterSpacing: '0.1em' }}
         >
           {project.title}
@@ -90,9 +86,8 @@ const ProjectCard = ({ project, index }) => {
           {project.description}
         </p>
 
-        {/* Tech stack */}
         <div className="flex flex-wrap gap-2">
-          {project.tech.map(t => (
+          {project.tech.map((t) => (
             <span
               key={t}
               className="font-mono text-[9px] tracking-widest px-2 py-0.5"
@@ -106,12 +101,13 @@ const ProjectCard = ({ project, index }) => {
           ))}
         </div>
 
-        {/* Bottom accent */}
-        <motion.div
-          animate={{ width: hovered ? '100%' : '0%' }}
-          transition={{ duration: 0.4 }}
-          className="absolute bottom-0 left-0 h-0.5"
-          style={{ background: project.accent, boxShadow: `0 0 8px ${project.accent}` }}
+        {/* Bottom accent — GPU-composited scaleX instead of width */}
+        <div
+          className="absolute bottom-0 left-0 right-0 h-0.5 origin-left transition-transform duration-300"
+          style={{
+            background: project.accent,
+            transform: hovered ? 'scaleX(1)' : 'scaleX(0)',
+          }}
         />
       </div>
     </motion.div>

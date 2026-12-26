@@ -1,0 +1,1 @@
+var e={hidden:{opacity:0,y:60},visible:{opacity:1,y:0,transition:{duration:.7,ease:[.16,1,.3,1]}}},t={hidden:{opacity:0},visible:{opacity:1,transition:{staggerChildren:.1,delayChildren:.2}}},n={hidden:{opacity:0,scale:.8},visible:{opacity:1,scale:1,transition:{duration:.6,ease:[.16,1,.3,1]}}};export{n,t as r,e as t};

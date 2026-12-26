@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { getPerformanceProfile } from '../../utils/performance'
 
 const navItems = [
   { label: 'PROFILE', href: '#profile' },
   { label: 'SKILLS', href: '#skills' },
   { label: 'PROJECTS', href: '#projects' },
+  { label: 'CERTS', href: '#certifications' },
   { label: 'TIMELINE', href: '#timeline' },
   { label: 'CONTACT', href: '#contact' },
 ]
@@ -13,12 +15,19 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
+  const scrolledRef = useRef(false)
+  const profile = getPerformanceProfile()
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
+      const next = window.scrollY > 50
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next
+        setScrolled(next)
+      }
     }
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -27,29 +36,33 @@ const Navbar = () => {
     setActive(href)
     setMenuOpen(false)
     const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    if (el) el.scrollIntoView({ behavior: profile.prefersReducedMotion ? 'auto' : 'smooth' })
   }
 
   return (
     <>
       <motion.nav
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-500 ${
+        transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-0 right-0 z-[1000] transition-colors duration-300 ${
           scrolled
-            ? 'bg-arena-black bg-opacity-95 border-b border-arena-gray'
+            ? 'bg-arena-black/95 border-b border-arena-gray'
             : 'bg-transparent'
         }`}
         style={{
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
+          backdropFilter: scrolled && profile.enableBackdropBlur ? 'blur(8px)' : 'none',
+          WebkitBackdropFilter: scrolled && profile.enableBackdropBlur ? 'blur(8px)' : 'none',
         }}
       >
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           {/* Logo */}
           <motion.a
             href="#"
-            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+            onClick={(e) => {
+              e.preventDefault()
+              window.scrollTo({ top: 0, behavior: profile.prefersReducedMotion ? 'auto' : 'smooth' })
+            }}
             className="flex items-center gap-3 no-underline group"
             whileHover={{ scale: 1.02 }}
           >
@@ -58,7 +71,7 @@ const Navbar = () => {
               style={{
                 background: 'linear-gradient(135deg, #00d4ff22, #00d4ff44)',
                 border: '1px solid #00d4ff',
-                clipPath: 'polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))'
+                clipPath: 'polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))',
               }}
             >
               <span className="font-display text-arena-blue text-sm">SK</span>
@@ -80,10 +93,10 @@ const Navbar = () => {
               >
                 {item.label}
                 <span
-                  className="absolute -bottom-1 left-0 h-px bg-arena-blue transition-all duration-300"
-                  style={{ width: active === item.href ? '100%' : '0%' }}
+                  className="absolute -bottom-1 left-0 right-0 h-px bg-arena-blue origin-left transition-transform duration-300"
+                  style={{ transform: active === item.href ? 'scaleX(1)' : 'scaleX(0)' }}
                 />
-                <span className="absolute -bottom-1 left-0 h-px bg-arena-blue w-0 group-hover:w-full transition-all duration-300" />
+                <span className="absolute -bottom-1 left-0 right-0 h-px bg-arena-blue origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
               </a>
             ))}
 
@@ -92,7 +105,7 @@ const Navbar = () => {
               onClick={(e) => handleNav(e, '#contact')}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="font-mono text-xs tracking-widest text-arena-black bg-arena-blue px-5 py-2 no-underline transition-all duration-200 hover:bg-arena-red"
+              className="font-mono text-xs tracking-widest text-arena-black bg-arena-blue px-5 py-2 no-underline transition-colors duration-200 hover:bg-arena-red"
               style={{
                 clipPath: 'polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))',
               }}
@@ -104,7 +117,9 @@ const Navbar = () => {
           {/* Mobile Menu Toggle */}
           <button
             className="md:hidden flex flex-col gap-1.5 p-2"
-            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
             <motion.span
               animate={menuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
@@ -129,17 +144,17 @@ const Navbar = () => {
             initial={{ opacity: 0, x: '100%' }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[999] bg-arena-black bg-opacity-98 flex flex-col items-center justify-center gap-8"
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[999] bg-arena-black flex flex-col items-center justify-center gap-8"
           >
             {navItems.map((item, i) => (
               <motion.a
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNav(e, item.href)}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08 }}
+                transition={{ delay: i * 0.05 }}
                 className="font-display text-5xl text-arena-white hover:text-arena-blue transition-colors duration-200 no-underline tracking-widest"
               >
                 {item.label}

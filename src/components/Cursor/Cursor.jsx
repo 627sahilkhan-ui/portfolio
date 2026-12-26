@@ -1,45 +1,65 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { getPerformanceProfile } from '../../utils/performance'
 
 const Cursor = () => {
+  const profile = getPerformanceProfile()
   const [isVisible, setIsVisible] = useState(false)
   const [isHovering, setIsHovering] = useState(false)
   const [isClicking, setIsClicking] = useState(false)
+  const visibleRef = useRef(false)
+  const hoveringRef = useRef(false)
 
   const mouseX = useMotionValue(-100)
   const mouseY = useMotionValue(-100)
 
-  const trailX = useSpring(mouseX, { stiffness: 200, damping: 25, mass: 0.5 })
-  const trailY = useSpring(mouseY, { stiffness: 200, damping: 25, mass: 0.5 })
+  const trailX = useSpring(mouseX, { stiffness: 260, damping: 28, mass: 0.4 })
+  const trailY = useSpring(mouseY, { stiffness: 260, damping: 28, mass: 0.4 })
 
   useEffect(() => {
+    if (!profile.enableCustomCursor) return
+
+    document.body.classList.add('custom-cursor-active')
+
     const updatePosition = (e) => {
       mouseX.set(e.clientX)
       mouseY.set(e.clientY)
-      if (!isVisible) setIsVisible(true)
-    }
-
-    const handleLeave = () => setIsVisible(false)
-    const handleEnter = () => setIsVisible(true)
-
-    const handleOver = (e) => {
-      if (e.target.closest('a, button, [data-cursor="hover"]')) {
-        setIsHovering(true)
-      } else {
-        setIsHovering(false)
+      if (!visibleRef.current) {
+        visibleRef.current = true
+        setIsVisible(true)
       }
     }
+
+    const handleLeave = () => {
+      visibleRef.current = false
+      setIsVisible(false)
+    }
+
+    const handleEnter = () => {
+      visibleRef.current = true
+      setIsVisible(true)
+    }
+
+    const handleOver = (e) => {
+      const next = Boolean(e.target?.closest?.('a, button, [data-cursor="hover"]'))
+      if (next !== hoveringRef.current) {
+        hoveringRef.current = next
+        setIsHovering(next)
+      }
+    }
+
     const handleDown = () => setIsClicking(true)
     const handleUp = () => setIsClicking(false)
 
     window.addEventListener('mousemove', updatePosition, { passive: true })
     document.addEventListener('mouseleave', handleLeave)
     document.addEventListener('mouseenter', handleEnter)
-    window.addEventListener('mouseover', handleOver)
-    window.addEventListener('mousedown', handleDown)
-    window.addEventListener('mouseup', handleUp)
+    window.addEventListener('mouseover', handleOver, { passive: true })
+    window.addEventListener('mousedown', handleDown, { passive: true })
+    window.addEventListener('mouseup', handleUp, { passive: true })
 
     return () => {
+      document.body.classList.remove('custom-cursor-active')
       window.removeEventListener('mousemove', updatePosition)
       document.removeEventListener('mouseleave', handleLeave)
       document.removeEventListener('mouseenter', handleEnter)
@@ -47,13 +67,15 @@ const Cursor = () => {
       window.removeEventListener('mousedown', handleDown)
       window.removeEventListener('mouseup', handleUp)
     }
-  }, [isVisible])
+  }, [profile.enableCustomCursor, mouseX, mouseY])
 
-  if (!isVisible) return null
+  if (!profile.enableCustomCursor || !isVisible) return null
+
+  const ringScale = isClicking ? 0.72 : isHovering ? 1.4 : 1
 
   return (
     <>
-      {/* Trailing ring */}
+      {/* Trailing ring — pure GPU transform scaling (no width/height reflow) */}
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[9999]"
         style={{
@@ -61,19 +83,16 @@ const Cursor = () => {
           y: trailY,
           translateX: '-50%',
           translateY: '-50%',
+          willChange: 'transform',
         }}
       >
         <div
-          className={`rounded-full border transition-all duration-200 ${
-            isHovering
-              ? 'border-arena-red w-14 h-14 border-2'
-              : 'border-arena-blue w-10 h-10'
-          } ${isClicking ? 'scale-75' : 'scale-100'}`}
+          className="w-10 h-10 rounded-full border"
           style={{
-            boxShadow: isHovering
-              ? '0 0 15px #ff2233, 0 0 30px #ff223344'
-              : '0 0 10px #00d4ff44',
-            transition: 'width 0.2s, height 0.2s, border-color 0.2s, border-width 0.2s, transform 0.15s, box-shadow 0.2s',
+            borderColor: isHovering ? '#ff2233' : '#00d4ff',
+            transform: `scale(${ringScale})`,
+            transition: 'transform 0.16s ease-out, border-color 0.16s ease-out',
+            willChange: 'transform',
           }}
         />
       </motion.div>
@@ -86,16 +105,14 @@ const Cursor = () => {
           y: mouseY,
           translateX: '-50%',
           translateY: '-50%',
+          willChange: 'transform',
         }}
       >
         <div
-          className={`w-1.5 h-1.5 rounded-full transition-colors duration-150 ${
-            isHovering ? 'bg-arena-red' : 'bg-arena-blue'
-          }`}
+          className="w-1.5 h-1.5 rounded-full"
           style={{
-            boxShadow: isHovering
-              ? '0 0 8px #ff2233'
-              : '0 0 8px #00d4ff',
+            backgroundColor: isHovering ? '#ff2233' : '#00d4ff',
+            transition: 'background-color 0.15s ease-out',
           }}
         />
       </motion.div>

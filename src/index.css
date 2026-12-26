@@ -10,8 +10,11 @@
   }
 
   html {
-    scroll-behavior: smooth;
     overflow-x: hidden;
+  }
+
+  html.native-smooth-scroll {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -19,11 +22,21 @@
     color: #e8e8e8;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeSpeed;
+  }
+
+  body.custom-cursor-active {
     cursor: none;
   }
 
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
   ::-webkit-scrollbar {
-    width: 2px;
+    width: 3px;
   }
 
   ::-webkit-scrollbar-track {
@@ -49,20 +62,21 @@
     font-family: 'JetBrains Mono', 'Courier New', monospace;
   }
 
+  /* Lightweight single-pass glows (avoid multi-layer 60px GPU blurs) */
   .glow-blue {
-    box-shadow: 0 0 10px #00d4ff, 0 0 30px #00d4ff44, 0 0 60px #00d4ff22;
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
   }
 
   .glow-red {
-    box-shadow: 0 0 10px #ff2233, 0 0 30px #ff223344, 0 0 60px #ff223322;
+    box-shadow: 0 0 12px rgba(255, 34, 51, 0.45);
   }
 
   .text-glow-blue {
-    text-shadow: 0 0 10px #00d4ff, 0 0 30px #00d4ff66;
+    text-shadow: 0 0 14px rgba(0, 212, 255, 0.55);
   }
 
   .text-glow-red {
-    text-shadow: 0 0 10px #ff2233, 0 0 30px #ff223366;
+    text-shadow: 0 0 14px rgba(255, 34, 51, 0.55);
   }
 
   .carbon-texture {
@@ -70,18 +84,11 @@
       repeating-linear-gradient(
         45deg,
         transparent,
-        transparent 1px,
-        rgba(255,255,255,0.015) 1px,
-        rgba(255,255,255,0.015) 2px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        transparent,
-        transparent 1px,
-        rgba(255,255,255,0.015) 1px,
-        rgba(255,255,255,0.015) 2px
+        transparent 2px,
+        rgba(255, 255, 255, 0.015) 2px,
+        rgba(255, 255, 255, 0.015) 4px
       );
-    background-size: 4px 4px;
+    background-size: 8px 8px;
   }
 
   .grid-lines {
@@ -104,24 +111,6 @@
     border-left: 3px solid #00d4ff;
   }
 
-  .scanline::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0,0,0,0.1) 2px,
-      rgba(0,0,0,0.1) 4px
-    );
-    pointer-events: none;
-    z-index: 1;
-  }
-
   .hud-corner::before {
     content: '';
     position: absolute;
@@ -131,6 +120,7 @@
     height: 20px;
     border-top: 2px solid #00d4ff;
     border-left: 2px solid #00d4ff;
+    pointer-events: none;
   }
 
   .hud-corner::after {
@@ -142,6 +132,13 @@
     height: 20px;
     border-bottom: 2px solid #00d4ff;
     border-right: 2px solid #00d4ff;
+    pointer-events: none;
+  }
+
+  /* Skip layout/paint of offscreen below-the-fold sections */
+  .cv-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
   }
 }
 
@@ -161,7 +158,8 @@
   }
 
   .animate-scan {
-    animation: scan 4s linear infinite;
+    animation: scan 3.5s linear infinite;
+    will-change: transform;
   }
 
   @keyframes scan {
@@ -169,25 +167,58 @@
     100% { transform: translateY(100vh); }
   }
 
-  @keyframes glitch {
-    0% { transform: translate(0); }
-    20% { transform: translate(-2px, 2px); }
-    40% { transform: translate(2px, -2px); }
-    60% { transform: translate(-2px, -2px); }
-    80% { transform: translate(2px, 2px); }
-    100% { transform: translate(0); }
+  /* Pure-CSS GPU-composited Hero fallback */
+  .hero-fallback-float {
+    animation: fallback-float 6s ease-in-out infinite;
   }
 
-  .glitch {
-    animation: glitch 0.3s ease infinite;
+  .hero-fallback-ring-red {
+    transform: rotateX(68deg) rotateZ(0deg);
+    animation: fallback-spin-red 16s linear infinite;
   }
 
-  @keyframes energy-pulse {
-    0%, 100% { opacity: 0.3; transform: scaleX(1); }
-    50% { opacity: 1; transform: scaleX(1.05); }
+  .hero-fallback-ring-blue {
+    transform: rotateY(60deg) rotateZ(0deg);
+    animation: fallback-spin-blue 12s linear infinite;
   }
 
+  .hero-fallback-core {
+    animation: fallback-core 18s linear infinite;
+  }
+
+  @keyframes fallback-float {
+    0%, 100% { transform: translate3d(0, -6px, 0); }
+    50% { transform: translate3d(0, 6px, 0); }
+  }
+
+  @keyframes fallback-spin-red {
+    from { transform: rotate(0deg) scaleY(0.45); }
+    to { transform: rotate(360deg) scaleY(0.45); }
+  }
+
+  @keyframes fallback-spin-blue {
+    from { transform: rotate(360deg) scaleX(0.55); }
+    to { transform: rotate(0deg) scaleX(0.55); }
+  }
+
+  @keyframes fallback-core {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.native-smooth-scroll {
+    scroll-behavior: auto;
+  }
+
+  .animate-scan,
+  .hero-fallback-float,
+  .hero-fallback-ring-red,
+  .hero-fallback-ring-blue,
+  .hero-fallback-core,
+  .glitch,
   .energy-pulse {
-    animation: energy-pulse 1.5s ease-in-out infinite;
+    animation: none !important;
   }
 }

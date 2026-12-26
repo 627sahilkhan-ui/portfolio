@@ -4,60 +4,73 @@ import SectionWrapper from '../../layouts/SectionWrapper'
 
 const events = [
   {
-    year: '2024',
-    title: 'AI INTEGRATION MASTERY',
-    desc: 'Deployed multiple production AI systems. Integrated LLMs, computer vision, and predictive models into real-world applications.',
-    tag: 'MILESTONE',
+    year: 'DEC 2026',
+    title: 'AI & DATA CERTIFICATIONS',
+    desc: 'Earned 10 verified credentials across OpenAI (AI Foundations), EY & Microsoft (AI Skills Passport), Microsoft & LinkedIn (Career Essentials in Generative AI), Data Warehouses, Prompt Engineering, and Responsible AI.',
+    tag: 'CREDENTIALS',
     color: '#00d4ff',
     side: 'right',
   },
   {
-    year: '2023',
-    title: 'FULL-STACK EVOLUTION',
-    desc: 'Leveled up from frontend to full-stack. Built and shipped 10+ complete products from database to deployment.',
-    tag: 'EVOLUTION',
+    year: 'MAY–AUG 2026',
+    title: 'ELITE FORUMS INTERNSHIP',
+    desc: 'Web Development & Generative AI Intern (Hybrid, May 25 – Aug 14, 2026). Built web & application solutions powered by Generative AI tools and earned recognition for technical performance. Certificate ID: EF-2026-738354.',
+    tag: 'EXPERIENCE',
     color: '#ff2233',
     side: 'left',
   },
   {
-    year: '2023',
-    title: 'CREATIVE TECH UNLOCK',
-    desc: 'Merged design, motion graphics and code. Started creating experiences that live at the boundary of art and engineering.',
-    tag: 'UNLOCK',
+    year: '2023–2026',
+    title: 'DIPLOMA IN AI & ML',
+    desc: "3rd-year Diploma student specializing in Artificial Intelligence & Machine Learning at Vidyavardhini's Bhausaheb Vartak Polytechnic, Vasai Road (West), Palghar, Maharashtra.",
+    tag: 'EDUCATION',
     color: '#ffaa00',
-    side: 'right',
-  },
-  {
-    year: '2022',
-    title: 'REACT DOMINANCE',
-    desc: 'Deep dive into React ecosystem. Mastered state management, performance optimization, and component architecture.',
-    tag: 'ACHIEVEMENT',
-    color: '#00d4ff',
-    side: 'left',
-  },
-  {
-    year: '2021',
-    title: 'ARENA ENTRY',
-    desc: 'Wrote first line of code. The beginning of a relentless pursuit of technical mastery and creative excellence.',
-    tag: 'ORIGIN',
-    color: '#ff2233',
     side: 'right',
   },
 ]
 
-const TimelineEvent = ({ event, index }) => {
+const TimelineEvent = ({ event }) => {
   const ref = useRef()
-  const isInView = useInView(ref, { once: true, margin: '-15%' })
+  const isInView = useInView(ref, { once: true, margin: '-12%' })
   const isLeft = event.side === 'left'
 
   return (
-    <div ref={ref} className={`relative flex items-center gap-0 ${isLeft ? 'flex-row' : 'flex-row-reverse'} mb-12`}>
+    <div
+      ref={ref}
+      className={`relative flex items-start md:items-center gap-4 md:gap-0 mb-14 md:mb-16 ${
+        isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
+      }`}
+    >
+      {/* Mobile node */}
+      <div className="relative z-10 flex-shrink-0 md:hidden flex flex-col items-center">
+        <div
+          className="w-10 h-10 flex items-center justify-center"
+          style={{
+            background: '#050505',
+            border: `2px solid ${event.color}`,
+          }}
+        >
+          <div
+            className="w-3 h-3"
+            style={{
+              background: event.color,
+              clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
+            }}
+          />
+        </div>
+        <span className="mt-1 font-mono text-[9px] tracking-wider text-center max-w-[68px]" style={{ color: event.color }}>
+          {event.year}
+        </span>
+      </div>
+
       {/* Content */}
       <motion.div
-        initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
+        initial={{ opacity: 0, x: isLeft ? -32 : 32 }}
         animate={isInView ? { opacity: 1, x: 0 } : {}}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className={`w-5/12 ${isLeft ? 'text-right pr-8' : 'text-left pl-8'}`}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className={`flex-1 md:flex-none md:w-5/12 text-left ${
+          isLeft ? 'md:text-right md:pr-8' : 'md:text-left md:pl-8'
+        }`}
       >
         <div className="mb-1">
           <span
@@ -71,7 +84,8 @@ const TimelineEvent = ({ event, index }) => {
             {event.tag}
           </span>
         </div>
-        <div className="font-display text-4xl text-arena-white mt-2 mb-1"
+        <div
+          className="font-display text-3xl md:text-4xl text-arena-white mt-2 mb-1"
           style={{ letterSpacing: '0.08em' }}
         >
           {event.title}
@@ -81,12 +95,12 @@ const TimelineEvent = ({ event, index }) => {
         </p>
       </motion.div>
 
-      {/* Center node */}
-      <div className="relative z-10 flex-shrink-0 flex items-center justify-center w-2/12">
+      {/* Desktop center node */}
+      <div className="hidden md:flex relative z-10 flex-shrink-0 items-center justify-center w-2/12">
         <motion.div
           initial={{ scale: 0, opacity: 0 }}
           animate={isInView ? { scale: 1, opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          transition={{ duration: 0.4, delay: 0.12 }}
           className="relative"
         >
           <div
@@ -94,22 +108,19 @@ const TimelineEvent = ({ event, index }) => {
             style={{
               background: '#050505',
               border: `2px solid ${event.color}`,
-              boxShadow: `0 0 20px ${event.color}44, 0 0 40px ${event.color}22`,
             }}
           >
             <div
               className="w-4 h-4"
               style={{
                 background: event.color,
-                boxShadow: `0 0 8px ${event.color}`,
                 clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
               }}
             />
           </div>
 
-          {/* Year label */}
           <div
-            className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 font-mono text-[10px] tracking-widest whitespace-nowrap"
+            className="absolute -bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-widest whitespace-nowrap"
             style={{ color: event.color }}
           >
             {event.year}
@@ -117,8 +128,8 @@ const TimelineEvent = ({ event, index }) => {
         </motion.div>
       </div>
 
-      {/* Empty right half */}
-      <div className="w-5/12" />
+      {/* Empty opposite half on desktop */}
+      <div className="hidden md:block md:w-5/12" />
     </div>
   )
 }
@@ -128,44 +139,43 @@ const Timeline = () => {
   const isInView = useInView(ref, { once: true })
 
   return (
-    <SectionWrapper id="timeline" label="JOURNEY LOG" number="04">
+    <SectionWrapper id="timeline" label="JOURNEY LOG" number="05" dark>
       <div ref={ref}>
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-20"
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16 md:mb-20"
         >
-          <h2 className="font-display text-6xl md:text-8xl leading-none mb-4"
+          <h2
+            className="font-display text-6xl md:text-8xl leading-none mb-4"
             style={{ letterSpacing: '0.05em' }}
           >
             <span className="text-arena-white">THE </span>
             <span style={{ color: 'transparent', WebkitTextStroke: '1px #00d4ff' }}>ASCENT</span>
           </h2>
           <p className="font-mono text-sm text-arena-gray-light">
-            EVERY MILESTONE. EVERY LEVEL-UP. DOCUMENTED.
+            EDUCATION, EXPERIENCE &amp; MILESTONES.
           </p>
         </motion.div>
 
         {/* Timeline */}
         <div className="relative">
-          {/* Vertical line */}
+          {/* Vertical line — aligned to mobile left rail, centered on desktop */}
           <motion.div
             initial={{ scaleY: 0 }}
             animate={isInView ? { scaleY: 1 } : {}}
-            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-1/2 top-0 bottom-0 w-px origin-top"
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute left-5 md:left-1/2 top-0 bottom-0 w-px origin-top md:-translate-x-1/2"
             style={{
-              background: 'linear-gradient(180deg, #00d4ff, #ff2233, #00d4ff)',
-              transform: 'translateX(-50%)',
+              background: 'linear-gradient(180deg, #00d4ff, #ff2233, #ffaa00)',
             }}
           />
 
-          {/* Events */}
           <div className="pt-4">
-            {events.map((event, i) => (
-              <TimelineEvent key={i} event={event} index={i} />
+            {events.map((event) => (
+              <TimelineEvent key={`${event.year}-${event.title}`} event={event} />
             ))}
           </div>
         </div>
