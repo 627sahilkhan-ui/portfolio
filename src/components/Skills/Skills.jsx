@@ -3,17 +3,18 @@ import { motion, useInView } from 'framer-motion'
 import { SiReact, SiHtml5, SiPython, SiJavascript } from 'react-icons/si'
 import { TbBrain, TbSparkles } from 'react-icons/tb'
 import { MdVideoLibrary, MdCode } from 'react-icons/md'
-import { FiTerminal, FiShield, FiDatabase } from 'react-icons/fi'
+import { FiTerminal, FiShield, FiDatabase, FiCpu } from 'react-icons/fi'
 import SectionWrapper from '../../layouts/SectionWrapper'
 import { staggerContainer, scaleVariant } from '../../animations/variants'
 
 const skills = [
+  { id: 'ai-agents', label: 'AI AGENTS', sublabel: 'Autonomous Agents & Workflows', icon: FiCpu, color: '#00d4ff', tag: 'NEW • CERTIFIED', featured: true },
   { id: 'react', label: 'REACT', sublabel: 'Frontend Framework', icon: SiReact, color: '#00d4ff', tag: 'CORE' },
   { id: 'js', label: 'JAVASCRIPT', sublabel: 'Runtime Engine', icon: SiJavascript, color: '#ffcc00', tag: 'CORE' },
   { id: 'html', label: 'HTML5', sublabel: 'Structure Layer', icon: SiHtml5, color: '#ff6b35', tag: 'MASTERED' },
   { id: 'css', label: 'CSS3', sublabel: 'Style Engine', icon: MdCode, color: '#0066cc', tag: 'MASTERED' },
   { id: 'ai', label: 'AI / ML', sublabel: 'Intelligence Layer', icon: TbBrain, color: '#ff2233', tag: 'CORE' },
-  { id: 'genai', label: 'AI AGENTS & GENAI', sublabel: 'Agents, Workflows & LLMs', icon: TbSparkles, color: '#00d4ff', tag: 'CERTIFIED' },
+  { id: 'genai', label: 'GENERATIVE AI', sublabel: 'LLMs & AI Apps', icon: TbSparkles, color: '#00d4ff', tag: 'CERTIFIED' },
   { id: 'prompt', label: 'PROMPT ENG', sublabel: 'AI Prompting & Flows', icon: FiTerminal, color: '#ffaa00', tag: 'CERTIFIED' },
   { id: 'python', label: 'PYTHON', sublabel: 'AI & Scripting', icon: SiPython, color: '#4b8bbe', tag: 'ADVANCED' },
   { id: 'responsible-ai', label: 'RESPONSIBLE AI', sublabel: 'Ethics & AI Literacy', icon: FiShield, color: '#ff2233', tag: 'CERTIFIED' },
@@ -40,7 +41,9 @@ const SkillCard = ({ skill }) => {
       variants={scaleVariant}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative group cursor-pointer overflow-hidden transition-colors duration-200"
+      className={`relative group cursor-pointer overflow-hidden transition-colors duration-200 ${
+        skill.featured ? 'col-span-2 md:col-span-3 lg:col-span-4' : ''
+      }`}
       style={{
         background: hovered ? `${skill.color}14` : 'rgba(17,17,17,0.85)',
         border: `1px solid ${hovered ? skill.color : 'rgba(255,255,255,0.06)'}`,
