@@ -13,7 +13,7 @@ const skills = [
   { id: 'html', label: 'HTML5', sublabel: 'Structure Layer', icon: SiHtml5, color: '#ff6b35', tag: 'MASTERED' },
   { id: 'css', label: 'CSS3', sublabel: 'Style Engine', icon: MdCode, color: '#0066cc', tag: 'MASTERED' },
   { id: 'ai', label: 'AI / ML', sublabel: 'Intelligence Layer', icon: TbBrain, color: '#ff2233', tag: 'CORE' },
-  { id: 'genai', label: 'GENERATIVE AI', sublabel: 'LLMs & AI Apps', icon: TbSparkles, color: '#00d4ff', tag: 'CERTIFIED' },
+  { id: 'genai', label: 'AI AGENTS & GENAI', sublabel: 'Agents, Workflows & LLMs', icon: TbSparkles, color: '#00d4ff', tag: 'CERTIFIED' },
   { id: 'prompt', label: 'PROMPT ENG', sublabel: 'AI Prompting & Flows', icon: FiTerminal, color: '#ffaa00', tag: 'CERTIFIED' },
   { id: 'python', label: 'PYTHON', sublabel: 'AI & Scripting', icon: SiPython, color: '#4b8bbe', tag: 'ADVANCED' },
   { id: 'responsible-ai', label: 'RESPONSIBLE AI', sublabel: 'Ethics & AI Literacy', icon: FiShield, color: '#ff2233', tag: 'CERTIFIED' },

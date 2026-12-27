@@ -6,7 +6,7 @@ const events = [
   {
     year: 'DEC 2026',
     title: 'AI & DATA CERTIFICATIONS',
-    desc: 'Earned 10 verified credentials across OpenAI (AI Foundations), EY & Microsoft (AI Skills Passport), Microsoft & LinkedIn (Career Essentials in Generative AI), Data Warehouses, Prompt Engineering, and Responsible AI.',
+    desc: 'Earned 11 verified credentials across OpenAI (Agents and Workflows, AI Foundations), EY & Microsoft (AI Skills Passport), Microsoft & LinkedIn (Career Essentials in Generative AI), Data Warehouses, Prompt Engineering, and Responsible AI.',
     tag: 'CREDENTIALS',
     color: '#00d4ff',
     side: 'right',

@@ -6,6 +6,15 @@ import { staggerContainer, fadeUpVariant } from '../../animations/variants'
 
 const certifications = [
   {
+    title: 'Agents and Workflows',
+    issuer: 'OpenAI',
+    date: 'DEC 2026',
+    color: '#00d4ff',
+    url: 'https://oaiacademy.credential.net/c7e7b30a-951b-4a07-b760-591bcab4f78f',
+    featured: true,
+    latest: true,
+  },
+  {
     title: 'AI Foundations',
     issuer: 'OpenAI',
     date: 'DEC 2026',
@@ -105,7 +114,7 @@ const Certifications = () => {
               </span>
             </h2>
             <p className="font-mono text-sm text-arena-gray-light max-w-xl leading-relaxed">
-              Hands-on AI, Generative AI, Prompt Engineering, Responsible AI, and Data Warehousing credentials across OpenAI, EY, Microsoft, and LinkedIn Learning.
+              Hands-on AI Agents, Workflows, Generative AI, Prompt Engineering, Responsible AI, and Data Warehousing credentials across OpenAI, EY, Microsoft, and LinkedIn Learning.
             </p>
           </div>
           <a
@@ -133,7 +142,9 @@ const Certifications = () => {
               target="_blank"
               rel="noopener noreferrer"
               variants={fadeUpVariant}
-              className="group relative flex flex-col justify-between p-5 carbon-texture no-underline transition-colors duration-200 hover:bg-arena-black/80"
+              className={`group relative flex flex-col justify-between p-5 carbon-texture no-underline transition-colors duration-200 hover:bg-arena-black/80 ${
+                cert.latest ? 'md:col-span-2' : ''
+              }`}
               style={{
                 border: `1px solid ${cert.featured ? `${cert.color}44` : 'rgba(255,255,255,0.06)'}`,
                 borderLeft: `3px solid ${cert.color}`,
@@ -149,6 +160,17 @@ const Certifications = () => {
                     >
                       {cert.issuer}
                     </span>
+                    {cert.latest && (
+                      <span
+                        className="font-mono text-[9px] tracking-widest px-2 py-0.5 uppercase"
+                        style={{
+                          color: '#050505',
+                          backgroundColor: cert.color,
+                        }}
+                      >
+                        NEW
+                      </span>
+                    )}
                   </div>
                   <span className="font-mono text-[9px] tracking-widest text-arena-gray-light">
                     {cert.date}
@@ -165,7 +187,7 @@ const Certifications = () => {
 
               <div className="mt-4 pt-3 flex items-center justify-between" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
                 <span className="font-mono text-[10px] tracking-widest text-arena-gray-light group-hover:text-arena-white transition-colors duration-200">
-                  {cert.featured ? 'FEATURED CREDENTIAL' : 'VIEW CERTIFICATE'}
+                  {cert.latest ? 'LATEST CREDENTIAL' : cert.featured ? 'FEATURED CREDENTIAL' : 'VIEW CERTIFICATE'}
                 </span>
                 <FiExternalLink size={12} className="text-arena-gray-light group-hover:text-arena-blue transition-colors duration-200" />
               </div>
