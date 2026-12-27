@@ -63,8 +63,8 @@ const SkillCard = ({ skill }) => {
         {skill.tag}
       </div>
 
-      {/* Icon — GPU transform only, no software drop-shadow filter */}
-      <div className="mb-4 transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-0.5">
+      {/* Icon — w-fit wrapper so scale-110 pivots on the icon itself, not the full card width */}
+      <div className="mb-4 flex w-fit items-center justify-center origin-center transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-0.5">
         <Icon
           size={36}
           style={{
