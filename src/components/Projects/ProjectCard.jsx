@@ -4,7 +4,13 @@ import { motion } from 'framer-motion'
 const ProjectCard = ({ project, index }) => {
   const [hovered, setHovered] = useState(false)
 
+  const Wrapper = project.url ? 'a' : 'div'
+  const wrapperProps = project.url
+    ? { href: project.url, target: '_blank', rel: 'noopener noreferrer' }
+    : {}
+
   return (
+    <Wrapper {...wrapperProps} className="block flex-shrink-0">
     <motion.div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -111,6 +117,7 @@ const ProjectCard = ({ project, index }) => {
         />
       </div>
     </motion.div>
+    </Wrapper>
   )
 }
 

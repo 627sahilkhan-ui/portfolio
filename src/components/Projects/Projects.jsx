@@ -5,11 +5,12 @@ import SectionWrapper from '../../layouts/SectionWrapper'
 
 const projects = [
   {
-    title: 'AI NEURAL HUB',
-    description: 'Intelligent dashboard powered by machine learning models. Real-time data visualization with predictive analytics engine.',
-    type: 'AI / ML',
-    tech: ['React', 'Python', 'TensorFlow', 'FastAPI'],
+    title: 'INTELLIGENT DEV ASSISTANT',
+    description: 'End-to-end AI development workflow with 4 MCP servers (22 tools), hybrid agent framework, and LangGraph multi-agent orchestration with human-in-the-loop checkpoints.',
+    type: 'AI AGENTS / MCP',
+    tech: ['Python', 'MCP', 'LangGraph', 'Gemini'],
     accent: '#00d4ff',
+    url: 'https://github.com/627sahilkhan-ui/ida-assistant',
   },
   {
     title: 'ARENA PLATFORM',
