@@ -12,34 +12,6 @@ const projects = [
     accent: '#00d4ff',
     url: 'https://github.com/627sahilkhan-ui/ida-assistant',
   },
-  {
-    title: 'ARENA PLATFORM',
-    description: 'High-performance social platform for competitive gaming. Sub-10ms latency architecture built for scale.',
-    type: 'FULLSTACK',
-    tech: ['React', 'Node.js', 'WebSocket', 'Redis'],
-    accent: '#ff2233',
-  },
-  {
-    title: 'VELOCITY EDITOR',
-    description: 'Browser-based video editing suite with AI-powered auto-cut and motion effects. Zero native install required.',
-    type: 'CREATIVE TECH',
-    tech: ['React', 'WebGL', 'FFmpeg', 'WASM'],
-    accent: '#ffaa00',
-  },
-  {
-    title: 'CIPHER PROTOCOL',
-    description: 'End-to-end encrypted communication layer with quantum-resistant cryptography. Open source security toolkit.',
-    type: 'SECURITY',
-    tech: ['C++', 'Rust', 'WebCrypto', 'React'],
-    accent: '#00d4ff',
-  },
-  {
-    title: 'MOTION CRAFT',
-    description: 'Professional motion graphics toolkit for React developers. 200+ animation presets with GPU acceleration.',
-    type: 'DESIGN TOOLS',
-    tech: ['React', 'GSAP', 'Three.js', 'CSS'],
-    accent: '#ff2233',
-  },
 ]
 
 const Projects = () => {
@@ -74,13 +46,15 @@ const Projects = () => {
             </div>
           </div>
 
-          <div className="hidden md:flex items-center gap-2 text-arena-gray-light font-mono text-xs tracking-widest mb-2">
-            <span>SCROLL</span>
-            <div className="flex gap-1">
-              <div className="w-4 h-px bg-arena-blue" />
-              <div className="w-8 h-px bg-arena-blue" />
+          {projects.length > 1 && (
+            <div className="hidden md:flex items-center gap-2 text-arena-gray-light font-mono text-xs tracking-widest mb-2">
+              <span>SCROLL</span>
+              <div className="flex gap-1">
+                <div className="w-4 h-px bg-arena-blue" />
+                <div className="w-8 h-px bg-arena-blue" />
+              </div>
             </div>
-          </div>
+          )}
         </motion.div>
 
         {/* Horizontal scroll container */}
@@ -101,10 +75,12 @@ const Projects = () => {
           </motion.div>
 
           {/* Gradient fade right */}
-          <div
-            className="hidden sm:block absolute top-0 right-0 bottom-8 w-20 pointer-events-none"
-            style={{ background: 'linear-gradient(90deg, transparent, #111)' }}
-          />
+          {projects.length > 1 && (
+            <div
+              className="hidden sm:block absolute top-0 right-0 bottom-8 w-20 pointer-events-none"
+              style={{ background: 'linear-gradient(90deg, transparent, #111)' }}
+            />
+          )}
         </div>
 
         {/* Stats row */}
