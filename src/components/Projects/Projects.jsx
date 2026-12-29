@@ -6,11 +6,12 @@ import SectionWrapper from '../../layouts/SectionWrapper'
 const projects = [
   {
     title: 'INTELLIGENT DEV ASSISTANT',
-    description: 'End-to-end AI development workflow with 4 MCP servers (22 tools), hybrid agent framework, and LangGraph multi-agent orchestration with human-in-the-loop checkpoints.',
+    description: 'End-to-end AI development workflow with 4 MCP servers (22 tools), Gemini hybrid agent, LangGraph multi-agent orchestration, and a live Vercel web console.',
     type: 'AI AGENTS / MCP',
-    tech: ['Python', 'MCP', 'LangGraph', 'Gemini'],
+    tech: ['Python', 'MCP', 'LangGraph', 'Gemini', 'Vercel'],
     accent: '#00d4ff',
-    url: 'https://github.com/627sahilkhan-ui/ida-assistant',
+    liveUrl: 'https://ida-assistant-web.vercel.app',
+    githubUrl: 'https://github.com/627sahilkhan-ui/ida-assistant',
   },
 ]
 

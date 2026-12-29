@@ -4,17 +4,14 @@ import { motion } from 'framer-motion'
 const ProjectCard = ({ project, index }) => {
   const [hovered, setHovered] = useState(false)
 
-  const Wrapper = project.url ? 'a' : 'div'
-  const wrapperProps = project.url
-    ? { href: project.url, target: '_blank', rel: 'noopener noreferrer' }
-    : {}
+  const primaryUrl = project.liveUrl || project.url || project.githubUrl
+  const hasDualLinks = Boolean(project.liveUrl && project.githubUrl)
 
   return (
-    <Wrapper {...wrapperProps} className="block flex-shrink-0">
     <motion.div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative flex-shrink-0 w-72 sm:w-80 md:w-96 overflow-hidden group cursor-pointer transition-colors duration-200"
+      className="relative flex-shrink-0 w-72 sm:w-80 md:w-96 overflow-hidden group transition-colors duration-200"
       style={{
         background: '#0a0a0a',
         border: `1px solid ${hovered ? project.accent : 'rgba(255,255,255,0.06)'}`,
@@ -61,21 +58,42 @@ const ProjectCard = ({ project, index }) => {
         </div>
 
         <div
-          className="absolute inset-0 flex items-center justify-center transition-opacity duration-200"
+          className="absolute inset-0 flex items-center justify-center gap-3 transition-opacity duration-200"
           style={{
             background: `${project.accent}11`,
             opacity: hovered ? 1 : 0,
           }}
         >
-          <div
-            className="font-mono text-xs tracking-widest px-6 py-3"
-            style={{
-              color: project.accent,
-              border: `1px solid ${project.accent}`,
-            }}
-          >
-            VIEW PROJECT →
-          </div>
+          {primaryUrl && (
+            <a
+              href={primaryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs tracking-widest px-5 py-2.5 transition-colors"
+              style={{
+                color: '#0a0a0a',
+                background: project.accent,
+                border: `1px solid ${project.accent}`,
+              }}
+            >
+              {project.liveUrl ? 'LIVE DEMO →' : 'VIEW PROJECT →'}
+            </a>
+          )}
+          {hasDualLinks && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs tracking-widest px-5 py-2.5 transition-colors"
+              style={{
+                color: project.accent,
+                background: 'rgba(10,10,10,0.85)',
+                border: `1px solid ${project.accent}`,
+              }}
+            >
+              GITHUB →
+            </a>
+          )}
         </div>
       </div>
 
@@ -107,6 +125,32 @@ const ProjectCard = ({ project, index }) => {
           ))}
         </div>
 
+        {(project.liveUrl || project.githubUrl) && (
+          <div className="flex flex-wrap items-center gap-4 mt-5 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[11px] tracking-widest hover:underline"
+                style={{ color: project.accent }}
+              >
+                LIVE DEMO ↗
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[11px] tracking-widest text-arena-gray-light hover:text-arena-white hover:underline"
+              >
+                GITHUB ↗
+              </a>
+            )}
+          </div>
+        )}
+
         {/* Bottom accent — GPU-composited scaleX instead of width */}
         <div
           className="absolute bottom-0 left-0 right-0 h-0.5 origin-left transition-transform duration-300"
@@ -117,7 +161,6 @@ const ProjectCard = ({ project, index }) => {
         />
       </div>
     </motion.div>
-    </Wrapper>
   )
 }
 
