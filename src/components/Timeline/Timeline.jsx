@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { FiExternalLink } from 'react-icons/fi'
 import SectionWrapper from '../../layouts/SectionWrapper'
 
 const events = [
@@ -12,12 +13,32 @@ const events = [
     side: 'right',
   },
   {
+    year: 'JUL 2026',
+    title: 'INNOVAHACK CHAPTER 1',
+    desc: 'Participated in InnovaHack Chapter 1, a national-level hackathon focused on technical innovation held in Mumbai at ATLAS SkillTech University (organised by Elite Forums, powered by Unstop; domain sponsor Lyzr; event partner illuxus).',
+    tag: 'HACKATHON',
+    color: '#ffaa00',
+    side: 'left',
+    certificateUrl: '/certificates/innova-hack-chapter-1.jpg',
+    certificateLabel: 'VIEW CERTIFICATE',
+  },
+  {
     year: 'MAY–AUG 2026',
     title: 'ELITE FORUMS INTERNSHIP',
     desc: 'Web Development & Generative AI Intern (Hybrid, May 25 – Aug 14, 2026). Built web & application solutions powered by Generative AI tools and earned recognition for technical performance. Certificate ID: EF-2026-738354.',
     tag: 'EXPERIENCE',
     color: '#ff2233',
+    side: 'right',
+  },
+  {
+    year: 'JUL–DEC 2025',
+    title: 'NEC 2025 — RANK 166',
+    desc: 'Secured Rank 166 nationwide in the National Entrepreneurship Challenge (NEC) 2025 Basic Track — a 6-month competition organized by E-Cell, IIT Bombay to develop entrepreneurship cells across colleges.',
+    tag: 'ACHIEVEMENT',
+    color: '#00d4ff',
     side: 'left',
+    certificateUrl: '/certificates/nec-2025-certificate.pdf',
+    certificateLabel: 'VIEW CERTIFICATE',
   },
   {
     year: '2023–2026',
@@ -93,6 +114,20 @@ const TimelineEvent = ({ event }) => {
         <p className="font-mono text-xs text-arena-gray-light leading-relaxed">
           {event.desc}
         </p>
+        {event.certificateUrl && (
+          <a
+            href={event.certificateUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest transition-colors duration-200 hover:text-arena-white no-underline ${
+              isLeft ? 'md:justify-end' : 'md:justify-start'
+            }`}
+            style={{ color: event.color }}
+          >
+            <span>{event.certificateLabel || 'VIEW CERTIFICATE'}</span>
+            <FiExternalLink size={11} />
+          </a>
+        )}
       </motion.div>
 
       {/* Desktop center node */}
